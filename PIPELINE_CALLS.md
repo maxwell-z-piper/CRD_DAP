@@ -176,8 +176,6 @@ Take the best-fit RH3 spectrum from script5, inject random gaussian noise, and r
 Note: this stage is the most computationally intensive stage of the pipeline, as it is essentially running it 100+ times. Be patient here. The `--resume` argument is your friend, as this can take, at minimum, about a week to complete, depending on your machine and how many noise draw realizations you choose. I recommend using the `--non-interactive` argument as well to move on from failed fractions without prompting.
 
 ```bash
-export SCRIPT07_DIR="$DAP/runs/8143-1902_uncertainties07"
-
 "$DAP_PY" "$DAP/scripts/07_uncertainties_and_final_maps.py" \
   --config "$CONFIG" --output-dir "$SCRIPT07_DIR" \
   --script1-run "$SCRIPT1_RUN" --script2-run "$SCRIPT2_RUN" --script3-run "$SCRIPT3_RUN" \
