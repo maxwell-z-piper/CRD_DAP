@@ -50,7 +50,8 @@ def arguments():
     p.add_argument('--workers', type=int, help='Parallel bins within the active draw')
     p.add_argument('--draws', type=int, help='Accepted draws to collect (default 100 from the config)')
     p.add_argument('--resume', action='store_true', help='Continue the matching ensemble at its saved stage')
-    p.add_argument('--non-interactive', action='store_true', help='Move on automatically from failed fractions')
+    p.add_argument('--non-interactive', action='store_true',
+                   help='Choose option 3 (Move on) for unresolved Stage 05 and 06 fraction recovery prompts')
     p.add_argument('--validate-inputs', action='store_true', help='Verify nominal handoffs without starting draws')
     p.add_argument('--kroupa-library', type=Path, help='Optional matched XSL library for a separate nominal BL sensitivity fit')
     return p.parse_args()
@@ -101,8 +102,9 @@ def stage03(scratch, nominal, pool, workers, seed, draw):
     paths = {int(bid): scratch/'03'/f'bin_{bid:04d}.npz' for bid in nominal.ids['RH3']}
     (scratch/'03').mkdir(exist_ok=True)
     jobs = [(bid, seed, draw) for bid, path in paths.items() if not path.exists()]
-    LOG.info('Draw %d | 03 RH3 grid | %d/%d saved bins', draw, len(paths)-len(jobs), len(paths))
-    progress = BinProgress(len(paths), len(paths)-len(jobs), workers)
+    label = f'Draw {draw} | Stage 03'
+    LOG.info('%s RH3 grid | %d/%d saved bins', label, len(paths)-len(jobs), len(paths))
+    progress = BinProgress(len(paths), len(paths)-len(jobs), workers, label=label)
     try:
         progress.refresh()
         for bid, cube, audit in completed_bins(pool, fits.grid_worker, jobs, progress):
@@ -198,9 +200,11 @@ def fraction_stage(directory, arm, cohort, available, nominal, pool, workers,
             profiles[bid] = _resolve_recovery(profile, pending, driver, nominal.setup[arm],
                                               seed, draw, lambda p: save_json(path, p), unattended)
             save_json(path, profiles[bid])
-    LOG.info('Draw %d | %s fractions | %d/%d saved bins | %d without an upstream fit',
-             draw, arm, len(profiles), len(paths), len(cohort)-len(paths))
-    progress = BinProgress(len(paths), len(profiles), workers)
+    stage = 'Stage 05' if arm == 'RH3' else 'Stage 06'
+    label = f'Draw {draw} | {stage}' if draw else f'Kroupa sensitivity | {stage}'
+    LOG.info('%s %s fractions | %d/%d saved bins | %d without an upstream fit',
+             label, arm, len(profiles), len(paths), len(cohort)-len(paths))
+    progress = BinProgress(len(paths), len(profiles), workers, label=label)
     try:
         if jobs:
             progress.refresh()
@@ -376,6 +380,8 @@ def main():
         handler.setFormatter(logging.Formatter('%(asctime)s | %(levelname)s | %(message)s'))
         logging.getLogger().addHandler(handler)
         try:
+            if args.non_interactive:
+                LOG.info('Stage 05 and 06 fit recovery: option 3 (Move on) for unresolved prompts')
             accepted, attempts = collect(directory, nominal, workers, seed, target, reject_limit,
                                          args.non_interactive, drivers)
             products.export(directory, nominal, accepted, attempts)
