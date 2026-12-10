@@ -51,11 +51,12 @@ def format_duration(seconds):
 class BinProgress:
     """Script 03 style terminal heartbeat for checkpointed initial scans."""
 
-    def __init__(self, total, saved, workers):
+    def __init__(self, total, saved, workers, *, label=''):
         self.enabled = sys.stderr.isatty()
         self.total = total
         self.saved = saved
         self.workers = workers
+        self.label = f'{label} | ' if label else ''
         self.started = time.perf_counter()
         self.last_bin = self.started
         self.done = 0
@@ -88,15 +89,17 @@ class BinProgress:
         last = (f'last new bin {format_duration(now - self.last_bin)} ago'
                 if self.done else 'last new bin: none yet')
 
-        def line(bar_width):
+        def line(bar_width, state='RUNNING '):
             filled = int(fraction * bar_width)
             bar = '#' * filled + '-' * (bar_width - filled)
-            return f'{spinner} RUNNING [{bar}] {done}/{self.total} bins ({fraction:5.1%})'
+            return f'{self.label}{spinner} {state}[{bar}] {done}/{self.total} bins ({fraction:5.1%})'
 
         columns = max(1, get_terminal_size().columns - 1)
         status = f'{line(24)} | workers={self.workers} | elapsed {elapsed} | {last} | {eta}'
         if len(status) > columns:
             status = f'{line(12)} | {elapsed} | {eta}'
+        if self.label and len(status) > columns:
+            status = f'{line(6, state="")} | {elapsed} | {eta}'
         status = status[:columns]
         self.width = min(columns, max(self.width, len(status)))
         sys.stderr.write('\r' + status.ljust(self.width))
