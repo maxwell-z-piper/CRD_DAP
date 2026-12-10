@@ -168,17 +168,19 @@ def test_checkpointed_retry_replays_the_selected_start_once(tmp_path, monkeypatc
     assert len(result['attempts'][0]) == 2
 
 
-def test_plot_revision_resumes_only_the_unchanged_experiment():
+def test_compatible_revision_resumes_only_the_unchanged_experiment():
     from crd_utils.bl_population_io import fingerprint
     from crd_utils.global_disk_io import file_hash
-    from crd_utils.script07_resume import _COMPATIBLE_REVISIONS, matches_checkpoint
+    from crd_utils.script07_resume import _COMPATIBLE_REVISIONS, _PREVIOUS_FITS, matches_checkpoint
 
     old_driver, old_products = _COMPATIBLE_REVISIONS[0]
-    original = dict(driver_sha256=old_driver, code={'script07_products.py': old_products, 'fits.py': 'unchanged'},
+    original = dict(driver_sha256=old_driver, code={'script07_products.py': old_products,
+                                                   'script07_fits.py': _PREVIOUS_FITS, 'fits.py': 'unchanged'},
                     seed=7, target_draws=100)
     saved = dict(contract=original, fingerprint=fingerprint(original))
     root = Path(__file__).absolute().parents[1]
-    code = original['code'] | {'script07_products.py': file_hash(root/'crd_utils/script07_products.py')}
+    code = original['code'] | {'script07_products.py': file_hash(root/'crd_utils/script07_products.py'),
+                               'script07_fits.py': file_hash(root/'crd_utils/script07_fits.py')}
     revision = dict(original, driver_sha256=file_hash(root/'scripts/07_uncertainties_and_final_maps.py'), code=code)
 
     def state(contract):
@@ -186,12 +188,14 @@ def test_plot_revision_resumes_only_the_unchanged_experiment():
 
     assert matches_checkpoint(saved, state(revision))
     for prior_driver, prior_exporter in _COMPATIBLE_REVISIONS[1:]:
-        prior = dict(original, driver_sha256=prior_driver, code=code | {'script07_products.py': prior_exporter})
+        prior = dict(original, driver_sha256=prior_driver,
+                     code=original['code'] | {'script07_products.py': prior_exporter})
         assert matches_checkpoint(state(prior), state(revision))
     assert matches_checkpoint(state(revision), state(revision))
     assert not matches_checkpoint(saved, state(dict(revision, seed=8)))
     assert not matches_checkpoint(saved, state(dict(revision, driver_sha256='changed fit driver')))
     assert not matches_checkpoint(saved, state(dict(revision, code=code | {'fits.py': 'changed'})))
+    assert not matches_checkpoint(saved, state(dict(revision, code=code | {'script07_fits.py': 'changed'})))
 
 
 def test_combined_rh3_dispersion_includes_the_separation_of_two_disks():
