@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import replace
 import signal
 import time
+import warnings
 
 import numpy as np
 
@@ -19,6 +20,11 @@ REJECT_FRACTION = 0.10
 def initialize(setups, spectra, grid):
     global _SETUP, _SPECTRA, _GRID
     _SETUP, _SPECTRA, _GRID = setups, spectra, grid
+    # CapFit can predict zero change in chi-square for an optimizer step.
+    warnings.filterwarnings(
+        'ignore', message=r'^(divide by zero|invalid value) encountered in scalar divide$',
+        category=RuntimeWarning, module=r'^capfit\.capfit$',
+    )
 
 
 def initialize_worker(*args):
