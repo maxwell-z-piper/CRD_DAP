@@ -42,7 +42,7 @@ The intended handoff is:
 KCWI raw data
         ↓
 CRD_DRP: KSkyWizard + KcwiKit, stacking, atmospheric-mask construction, telluric calibration, 
-         sky subtraction, product validation
+         sky subtraction, twilight + dome flat calibration, product validation
         ↓
 CRD_DAP: Script 1 - 7
 ```
