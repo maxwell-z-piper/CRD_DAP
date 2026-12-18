@@ -173,7 +173,7 @@ Append `--resume` after interruption. Use `--non-interactive` during fitting to 
 
 Take the best-fit RH3 spectrum from script5, inject random gaussian noise, and rerun the pipeline stages 3-6. This stage will reuse the script 4 and 6 variables set prior in the original run.
 
-Note: this stage is the most computationally intensive stage of the pipeline, as it is essentially running it 100+ times. Be patient here. The `--resume` argument is your friend, as this can take, at minimum, about a week to complete, depending on your machine and how many noise draw realizations you choose. I recommend using the `--non-interactive` argument as well to move on from failed fractions without prompting.
+Use `--resume` to continue an interrupted run. The progress bar starts with the draw attempt number and pipeline stage. The terminal log reports how many draws have been accepted. Add `--non-interactive` to choose option 3 (Move on) for unresolved Stage 05 and 06 fit recovery prompts. The run still pauses if it reaches the configured consecutive-rejection limit.
 
 ```bash
 "$DAP_PY" "$DAP/scripts/07_uncertainties_and_final_maps.py" \
