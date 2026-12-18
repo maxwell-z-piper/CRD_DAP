@@ -1,10 +1,8 @@
 # CRD pipeline references
 
-Reviewed 2026-10-24 against the five exported CRD Decomposition chats, the current pipeline documentation, and subsequent design discussions. This is a curated reference library for the pipeline, its scientific precedents and alternatives discussed along the way.
-
-BibTeX entries are in [crd_dap.bib](crd_dap.bib). The bibliography covers the pipeline as a whole and retains the original Script 04 citation keys. [SCRIPT04_REFERENCES.md](SCRIPT04_REFERENCES.md) keeps the more detailed Script 04 design notes.
-
 The notes below distinguish implemented methods, scientific context, future-stage precedents and methods we set aside. A citation does not mean that we adopted every part of that paper's analysis. Sources with verified journal metadata use their published records; other entries identify the arXiv version or software repository actually checked. Record software versions, commits and local patches with the eventual science run.
+
+BibTeX entries are in [crd_dap.bib](crd_dap.bib). 
 
 ## Spectral fitting, binning and photometric inputs
 

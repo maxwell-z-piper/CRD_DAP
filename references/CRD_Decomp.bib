@@ -1,0 +1,695 @@
+% CRD pipeline reference library — reviewed 2026-10-24
+% The historical filename is retained for existing links. Coverage is now pipeline-wide.
+% Roles and adopted-versus-discussed distinctions: README.md.
+% Existing citation keys remain valid; LopezCoba2023XookSuut is published in 2024.
+
+% Spectral fitting, binning and photometric inputs
+
+@Article{Cappellari2004,
+  author           = {Cappellari, Michele and Emsellem, Eric},
+  journal          = {PASP},
+  title            = {{Parametric Recovery of Line-of-Sight Velocity Distributions from Absorption-Line Spectra of Galaxies via Penalized Likelihood}},
+  year             = {2004},
+  pages            = {138--147},
+  volume           = {116},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Foundational pPXF reference for the pipeline's spectral fitting. 
+Use this instead of Cappellari2017 for citing pPXF.},
+  doi              = {10.1086/381875},
+  eprint           = {astro-ph/0312201},
+  url              = {https://doi.org/10.1086/381875},
+}
+
+@Article{Cappellari2017,
+  author           = {Cappellari, Michele},
+  journal          = {MNRAS},
+  title            = {{Improving the full spectrum fitting method: accurate convolution with Gauss-Hermite functions}},
+  year             = {2017},
+  pages            = {798--811},
+  volume           = {466},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Primary pPXF methodology, convolution and multiple-component reference. Our current fits retain the declared scalar-diagonal noise approximation. 
+When discussing scalar noise approximation, can cite this along with Krajnovic2015, etc.},
+  doi              = {10.1093/mnras/stw3020},
+  eprint           = {1607.08538},
+  url              = {https://doi.org/10.1093/mnras/stw3020},
+}
+
+@Article{Cappellari2023,
+  author           = {Cappellari, Michele},
+  journal          = {MNRAS},
+  title            = {{Full spectrum fitting with photometry in pPXF: stellar population versus dynamical masses, non-parametric star formation history and metallicity for 3200 LEGA-C galaxies at redshift $z\sim0.8$}},
+  year             = {2023},
+  pages            = {3273--3300},
+  volume           = {526},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Modern pPXF optimization/population reference; discussed for later template-systematic checks. The complete LEGA-C/photometric analysis is not adopted.},
+  doi              = {10.1093/mnras/stad2597},
+  eprint           = {2208.14974},
+  url              = {https://doi.org/10.1093/mnras/stad2597},
+}
+
+@Article{Cappellari2025,
+  author           = {Cappellari, Michele},
+  journal          = {MNRAS},
+  title            = {{PowerBin: fast adaptive data binning with Centroidal Power Diagrams}},
+  year             = {2025},
+  pages            = {1432--1446},
+  volume           = {544},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Actual Script-02 adaptive binning implementation; the production binning citation. 
+Cite when discussing script2 binning.},
+  doi              = {10.1093/mnras/staf1726},
+  eprint           = {2509.06903},
+  url              = {https://doi.org/10.1093/mnras/staf1726},
+}
+
+@Article{Verro2022,
+  author           = {Verro, Kristiina and Trager, S. C. and Peletier, R. F. and Lan{\c{c}}on, A. and Gonneau, A. and Vazdekis, A. and Prugniel, P. and Chen, Y.-P. and Coelho, P. R. T. and S{\'a}nchez-Bl{\'a}zquez, P. and Martins, L. and Arentsen, A. and Lyubenova, M. and Falc{\'o}n-Barroso, J. and Dries, M.},
+  journal          = {Astronomy and Astrophysics},
+  title            = {{The X-shooter Spectral Library (XSL): Data Release 3}},
+  year             = {2022},
+  pages            = {A34},
+  volume           = {660},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Empirical stellar-library provenance underlying XSL; distinct from its SSP-model paper.
+Cite when mentioning XSL SSP library for pPXF. I think we needed this to match the resolution of KCWI RH3.},
+  doi              = {10.1051/0004-6361/202142388},
+  eprint           = {2110.10188},
+  url              = {https://doi.org/10.1051/0004-6361/202142388},
+}
+
+@Article{Verro2022a,
+  author           = {Verro, Kristiina and Trager, S. C. and Peletier, R. F. and Lan{\c{c}}on, A. and Arentsen, A. and Chen, Y.-P. and Coelho, P. R. T. and Dries, M. and Falc{\'o}n-Barroso, J. and Gonneau, A. and Lyubenova, M. and Martins, L. and Prugniel, P. and S{\'a}nchez-Bl{\'a}zquez, P. and Vazdekis, A.},
+  journal          = {Astronomy and Astrophysics},
+  title            = {{Modelling simple stellar populations in the near-ultraviolet to near-infrared with the X-shooter Spectral Library (XSL)}},
+  year             = {2022},
+  pages            = {A50},
+  volume           = {661},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {SSP-model reference for the configured XSL basis; 
+Cite alongside DR3, Verro2022.},
+  doi              = {10.1051/0004-6361/202142387},
+  eprint           = {2110.10190},
+  url              = {https://doi.org/10.1051/0004-6361/202142387},
+}
+
+@Article{Fischer2019,
+  author           = {Fischer, J.-L. and Dom{\'i}nguez S{\'a}nchez, H. and Bernardi, M.},
+  journal          = {MNRAS},
+  title            = {{SDSS-IV MaNGA PyMorph Photometric and Deep Learning Morphological Catalogues and implications for bulge properties and stellar angular momentum}},
+  year             = {2019},
+  pages            = {2057--2077},
+  volume           = {483},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {PyMorph methodology and model-preference flags; axis ratios are inputs, while our code derives inclination.		
+Cite this when discussin script4 PyMorph VAC things.},
+  doi              = {10.1093/mnras/sty3135},
+  eprint           = {1811.02580},
+  url              = {https://doi.org/10.1093/mnras/sty3135},
+}
+
+@Article{DominguezSanchez2022,
+  author           = {Dom{\'i}nguez S{\'a}nchez, H. and Margalef, B. and Bernardi, M. and Huertas-Company, M.},
+  journal          = {MNRAS},
+  title            = {{SDSS-IV DR17: final release of MaNGA PyMorph photometric and deep-learning morphological catalogues}},
+  year             = {2022},
+  pages            = {4024--4036},
+  volume           = {509},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Actual DR17 catalog provenance, band/HDU ordering and flags. It does not specify our q0 assumptions or inclination hard bounds.	
+Cite this if discussing MaNGA DR17, tho probably not needed.},
+  doi              = {10.1093/mnras/stab3089},
+  eprint           = {2110.10694},
+  url              = {https://doi.org/10.1093/mnras/stab3089},
+}
+
+@Article{Meert2016,
+  author           = {Meert, Alan and Vikram, Vinu and Bernardi, Mariangela},
+  journal          = {MNRAS},
+  title            = {{A catalogue of two-dimensional photometric decompositions in the SDSS-DR7 spectroscopic main galaxy sample: extension to g and i bands}},
+  year             = {2016},
+  pages            = {2440--2452},
+  volume           = {455},
+  comment-maxpiper = {Recent r-band discussion and wavelength-dependent bulge/disc structure; a diagnostic reference, not an additional pipeline fit.},
+  doi              = {10.1093/mnras/stv2475},
+  url              = {https://doi.org/10.1093/mnras/stv2475},
+}
+
+% Coherent disk geometry, PSF and smoothing
+
+@Article{LopezCoba2024,
+  author           = {L{\'o}pez-Cob{\'a}, Carlos and Lin, Lihwai and S{\'a}nchez, Sebasti{\'a}n F.},
+  journal          = {Revista Mexicana de Astronom{\'i}a y Astrof{\'i}sica},
+  title            = {{XookSuut: A Bayesian Tool for Modeling Circular and Non-Circular Flows on 2D Velocity Maps}},
+  year             = {2024},
+  note             = {Published in 2024; legacy citation key retained},
+  number           = {1},
+  pages            = {19--39},
+  volume           = {60},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Published radial-ring framework precedent. Script 04 uses a custom spectral-likelihood objective/optimizer, not the XookSuut sampler. The old citation key is retained; publication year is 2024.	
+Cite when discussing XookSuut-style disk modeling in script4.},
+  doi              = {10.22201/ia.01851101p.2024.60.01.03},
+  eprint           = {2110.05095},
+  url              = {https://doi.org/10.22201/ia.01851101p.2024.60.01.03},
+}
+
+@Article{Sellwood2010,
+  author           = {Sellwood, J. A. and Z{\'a}nmar S{\'a}nchez, Ricardo},
+  journal          = {MNRAS},
+  title            = {{Quantifying non-circular streaming motions in disc galaxies}},
+  year             = {2010},
+  number           = {4},
+  pages            = {1733--1744},
+  volume           = {404},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Adopted second-difference penalty and A normalization, Appendix A. Section 4.4 footnote 6 supplies Vtyp=200 km/s and lambda=0.002/A. Our central omission and manual fixed-C selection are project choices.
+Cite when discussing Q_data + Penalty in script4.},
+  doi              = {10.1111/j.1365-2966.2010.16430.x},
+  eprint           = {0912.5493},
+  primaryclass     = {astro-ph.CO},
+  url              = {https://doi.org/10.1111/j.1365-2966.2010.16430.x},
+}
+
+@Article{Leclercq2024,
+  author           = {Leclercq, Floriane and Chisholm, John and King, Wichahpi and others},
+  journal          = {Astronomy \& Astrophysics},
+  title            = {{Linking Mg II and [O II] spatial distribution to ionizing photon escape in confirmed LyC leakers and non-leakers}},
+  year             = {2024},
+  pages            = {A73},
+  volume           = {687},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {KCWI Gaussian/Moffat standard-star PSF precedent; Appendix B in publication, Appendix A in preprint. Does not validate our time-separated standard-to-science drizzle transfer.	
+Cite when discussing standard PSF in CRD_DRP.},
+  doi              = {10.1051/0004-6361/202449362},
+  eprint           = {2401.14981},
+  url              = {https://doi.org/10.1051/0004-6361/202449362},
+}
+
+@Article{Krajnovic2006,
+  author           = {Krajnovi{\'c}, Davor and Cappellari, Michele and de Zeeuw, P. Tim and Copin, Yannick},
+  journal          = {MNRAS},
+  title            = {{Kinemetry: a generalization of photometry to the higher moments of the line-of-sight velocity distribution}},
+  year             = {2006},
+  pages            = {787--802},
+  volume           = {366},
+  comment-maxpiper = {Appendix-C / fit_kinematic_pa reference previously discussed for estimating the supplied PA. Script 04 consumes a reviewed PA/error; full kinemetry is not implemented.
+Cite when discussing script4 PA_kin initial input.},
+  doi              = {10.1111/j.1365-2966.2005.09902.x},
+  url              = {https://doi.org/10.1111/j.1365-2966.2005.09902.x},
+}
+
+% CRD decomposition and detectability precedents
+
+@Article{Bevacqua2022,
+  author           = {Bevacqua, Davide and Cappellari, Michele and Pellegrini, Silvia},
+  journal          = {MNRAS},
+  title            = {{SDSS-IV MaNGA: integral-field kinematics and stellar population of a sample of galaxies with counter-rotating stellar discs selected from about 4000 galaxies}},
+  year             = {2022},
+  pages            = {139--157},
+  volume           = {511},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Central CRD identification and two-component velocity chi-square-map precedent; our exact velocity/fraction grid and global selection are extensions. 
+Cite this when discussing my two targets.},
+  doi              = {10.1093/mnras/stab3732},
+  eprint           = {2107.09528},
+  url              = {https://doi.org/10.1093/mnras/stab3732},
+}
+
+@Article{Mitzkus2017,
+  author           = {Mitzkus, Martin and Cappellari, Michele and Walcher, C. Jakob},
+  journal          = {MNRAS},
+  title            = {{Dominant dark matter and a counter-rotating disc: MUSE view of the low-luminosity S0 galaxy NGC 5102}},
+  year             = {2017},
+  pages            = {4789--4806},
+  volume           = {464},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Two-component pPXF, CaT and velocity-grid precedent. Our production grid fixes velocities exactly rather than permitting within-cell motion.	
+Cite when discussing other CRD_Decomp studies.},
+  doi              = {10.1093/mnras/stw2677},
+  eprint           = {1610.04516},
+  url              = {https://doi.org/10.1093/mnras/stw2677},
+}
+
+@Article{Coccato2011,
+  author           = {Coccato, Lodovico and Morelli, Lorenzo and Corsini, Enrico Maria and Buson, Lucio Maria and Pizzella, Alessandro and Vergani, Daniela and Bertola, Francesco},
+  journal          = {Monthly Notices of the Royal Astronomical Society: Letters},
+  title            = {{Dating the formation of the counter-rotating stellar disc in the spiral galaxy NGC 5719 by disentangling its stellar populations}},
+  year             = {2011},
+  pages            = {L113--L117},
+  volume           = {412},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {IFU component-spectrum/population decomposition and synthetic-recovery precedent. Section 3 summarizes component ages using spatial medians and gives spatial standard deviations. 
+Cite this when discussing CRD Decomp studies.},
+  doi              = {10.1111/j.1745-3933.2011.01016.x},
+  eprint           = {1101.3092},
+  url              = {https://doi.org/10.1111/j.1745-3933.2011.01016.x},
+}
+
+@Article{Coccato2013,
+  author           = {Coccato, Lodovico and Morelli, Lorenzo and Pizzella, Alessandro and Corsini, Enrico Maria and Buson, Lucio Maria and Dalla Bont{\`a}, Elena},
+  journal          = {Astronomy \& Astrophysics},
+  title            = {{Spectroscopic evidence of distinct stellar populations in the counter-rotating stellar disks of NGC 3593 and NGC 4550}},
+  year             = {2013},
+  pages            = {A3},
+  volume           = {549},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Two-dimensional IFU decomposition, separate component-population maps, and the reference for Script 07 aperture-wide luminosity weighting. Their §4.3 and Table 2 report each disk's luminosity-weighted averages across the field and their radial profiles use the same spatial weighting.	
+Cite this when discussing CRD Decomp studies.},
+  doi              = {10.1051/0004-6361/201220460},
+  eprint           = {1210.7807},
+  url              = {https://doi.org/10.1051/0004-6361/201220460},
+}
+
+@Article{Johnston2013,
+  author           = {Johnston, Evelyn J. and Merrifield, Michael R. and Arag{\'o}n-Salamanca, Alfonso and Cappellari, Michele},
+  journal          = {MNRAS},
+  title            = {{Disentangling the stellar populations in the counter-rotating disc galaxy NGC 4550}},
+  year             = {2013},
+  pages            = {1296--1302},
+  volume           = {428},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Long-slit decomposition and Monte Carlo uncertainty precedent; distinguish this dataset from the IFU studies.		
+Cite this when discusing scrip7 uncertainty calculations; (along with Katkov2016 and Krajnovic2015); can also use for CRD Decomp studies, tho not IFU.},
+  doi              = {10.1093/mnras/sts121},
+  eprint           = {1210.0535},
+  url              = {https://doi.org/10.1093/mnras/sts121},
+}
+
+@Article{Pizzella2018,
+  author           = {Pizzella, Alessandro and Morelli, Lorenzo and Coccato, Lodovico and Corsini, Enrico Maria and Dalla Bont{\`a}, Elena and Fabricius, Maximilian H. and Saglia, Roberto P.},
+  journal          = {Astronomy \& Astrophysics},
+  title            = {{Evidence for the formation of the young counter-rotating stellar disk from gas acquired by IC 719}},
+  year             = {2018},
+  pages            = {A22},
+  volume           = {616},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {MUSE/CaT component kinematics and populations, with residual-based S/N discussion. The resolved population analysis reports component ages and metallicity as radial profiles.
+Cite when discussing CRD_Decomp studies, also for how I eventually report my ages/metallicities.},
+  doi              = {10.1051/0004-6361/201731712},
+  eprint           = {1804.03569},
+  url              = {https://doi.org/10.1051/0004-6361/201731712},
+}
+
+@Article{Katkov2016,
+  author           = {Katkov, Ivan Yu. and Silchenko, Olga K. and Chilingarian, Igor V. and Uklein, Roman I. and Egorov, Oleg V.},
+  journal          = {MNRAS},
+  title            = {{Stellar counter-rotation in lenticular galaxy NGC 448}},
+  year             = {2016},
+  pages            = {2068--2079},
+  volume           = {461},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Long-slit decomposition and noisy-best-fit-spectrum/refitting uncertainty precedent; current Script 04 does not generate final error bars.		
+Cite this when discussing Script7 uncertainty calculation (along with Johnston2013 and Krajnovic2015); can also use for CRD Decomp studies, tho not IFU.},
+  doi              = {10.1093/mnras/stw1452},
+  eprint           = {1606.04862},
+  url              = {https://doi.org/10.1093/mnras/stw1452},
+}
+
+@Article{Bao2024,
+  author           = {Bao, Min and Chen, Yanmei and Yang, Meng and Zhu, Ling and Shi, Yong and Gu, Qiusheng},
+  journal          = {MNRAS},
+  title            = {{Uncovering the formation of the counter-rotating stellar discs in SDSS J074834.64+444117.8}},
+  year             = {2024},
+  pages            = {2643--2652},
+  volume           = {528},
+  comment-maxpiper = {MaNGA two-component pPXF, CaT and population comparison; its orbit-based dynamical method is not adopted. 
+Cite this when discussing past CRD decomp studies.},
+  doi              = {10.1093/mnras/stae243},
+  url              = {https://doi.org/10.1093/mnras/stae243},
+}
+
+@Article{Rubino2021,
+  author           = {Rubino, M. and Pizzella, A. and Morelli, L. and Coccato, L. and Portaluri, E. and Debattista, V. P. and Corsini, E. M. and Dalla Bont{\`a}, E.},
+  journal          = {Astronomy \& Astrophysics},
+  title            = {{Detectability of large-scale counter-rotating stellar disks in galaxies with integral-field spectroscopy}},
+  year             = {2021},
+  pages            = {A30},
+  volume           = {654},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Detectability/LOSVD-blending context for target selection and recovery tests; not a universal threshold for our data.
+Cite when discussing two-comp GH LOSVD for identifying CRDs.  Also cite in appendix Test3 when discussing generating synthetic KCWI spectra.
+Also: notes h3 can be used for weak 2sigma galaxies -> worth it to rerun on MaNGA?},
+  doi              = {10.1051/0004-6361/202140702},
+  eprint           = {2107.02226},
+  url              = {https://doi.org/10.1051/0004-6361/202140702},
+}
+
+% Noise-calibration and statistical reading
+
+@Article{Krajnovic2015,
+  author           = {Krajnovi{\'c}, Davor and Weilbacher, Peter M. and Urrutia, Tanya and others},
+  journal          = {MNRAS},
+  title            = {{Unveiling the counter-rotating nature of the kinematically distinct core in NGC 5813 with MUSE}},
+  year             = {2015},
+  pages            = {2--18},
+  volume           = {452},
+  comment-maxpiper = {Residual-noise/Monte Carlo pPXF precedent. Our best-grid-state MAD scalar is our specific implementation. 
+Cite this when discussing scalar-noise approximation (along with Katkov2016 and Johnston2013) with maybe Cappellari2017 to discuss how pPXF accepts this now.},
+  doi              = {10.1093/mnras/stv958},
+  url              = {https://doi.org/10.1093/mnras/stv958},
+}
+
+@Article{Zhuang2024,
+  author           = {Zhuang, Zhuyun and Kirby, Evan N. and Steidel, Charles C. and de los Reyes, Mithi A. C. and Prusinski, Nikolaus Z. and Leethochawalit, N. and Park, Minjung and Conroy, Charlie and Nu{\~n}ez, Evan H.},
+  journal          = {ApJ},
+  title            = {{Metals in Star-forming Galaxies with KCWI. I. Methodology and First Results on the Abundances of Iron, Magnesium, and Oxygen}},
+  year             = {2024},
+  pages            = {182},
+  volume           = {972},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {KCWI reduction and noise/SNR methodology comparison. Our fixed-stack replay measures its own correction instead of importing their coefficient.
+Can maybe cite when discussing noise calcualtion, tho probably not needed.},
+  doi              = {10.3847/1538-4357/ad5ff8},
+  eprint           = {2407.04782},
+  url              = {https://doi.org/10.3847/1538-4357/ad5ff8},
+}
+
+@Misc{Hogg2010,
+  author           = {Hogg, David W. and Bovy, Jo and Lang, Dustin},
+  howpublished     = {arXiv preprint},
+  title            = {{Data analysis recipes: Fitting a model to data}},
+  year             = {2010},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Reading for Gaussian-noise likelihoods and model-fitting interpretation.	
+Can cite this when deriving pPXF 17x17x9 cubes -> likelihood cubes.},
+  eprint           = {1008.4686},
+  url              = {https://arxiv.org/abs/1008.4686},
+}
+
+@Misc{Andrae2010,
+  author           = {Andrae, Ren{\'e}},
+  howpublished     = {arXiv preprint},
+  title            = {{Error estimation in astronomy: A guide}},
+  year             = {2010},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Reading on grid/likelihood errors and Monte Carlo; no implication that final pipeline uncertainties are already calibrated.},
+  eprint           = {1009.2755},
+  url              = {https://arxiv.org/abs/1009.2755},
+}
+
+@Misc{Andrae2010a,
+  author           = {Andrae, Ren{\'e} and Schulze-Hartung, Tim and Melchior, Peter},
+  howpublished     = {arXiv preprint},
+  title            = {{Dos and don'ts of reduced chi-squared}},
+  year             = {2010},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Reading behind the distinction between total chi-square differences and reduced-chi-square diagnostics.},
+  eprint           = {1012.3754},
+  url              = {https://arxiv.org/abs/1012.3754},
+}
+
+% Instrument, atmosphere and upstream software
+
+@Article{Morrissey2018,
+  author           = {Morrissey, Patrick and Matuszewski, Mateusz and Martin, D. Christopher and others},
+  journal          = {ApJ},
+  title            = {{The Keck Cosmic Web Imager Integral Field Spectrograph}},
+  year             = {2018},
+  pages            = {93},
+  volume           = {864},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {KCWI instrument reference; red-channel configuration and actual software versions need separate provenance.	
+Cite when discussing KCWI in observations section.},
+  doi              = {10.3847/1538-4357/aad597},
+  eprint           = {1807.10356},
+  url              = {https://doi.org/10.3847/1538-4357/aad597},
+}
+
+@Article{Soto2016,
+  author           = {Soto, Kurt T. and Lilly, Simon J. and Bacon, Roland and Richard, Johan and Conseil, Simon},
+  journal          = {MNRAS},
+  title            = {{ZAP -- Enhanced PCA Sky Subtraction for Integral Field Spectroscopy}},
+  year             = {2016},
+  pages            = {3210--3220},
+  volume           = {458},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Upstream PCA sky subtraction. The Gaussian-noise experiment does not refit the ZAP model for every realization.
+Cite when discussing sky-subtraction ZAP in CRD_DRP section.},
+  doi              = {10.1093/mnras/stw474},
+  eprint           = {1602.08037},
+  url              = {https://doi.org/10.1093/mnras/stw474},
+}
+
+@Article{Hanuschik2003,
+  author           = {Hanuschik, R. W.},
+  journal          = {Astronomy \& Astrophysics},
+  title            = {{A flux-calibrated, high-resolution atlas of optical sky emission from UVES}},
+  year             = {2003},
+  pages            = {1157--1164},
+  volume           = {407},
+  comment-maxpiper = {External atmospheric-line identification/cross-check. Actual masks use observation-specific sky/telluric information; the full atlas is not automatically loaded.	
+Cite this when discussing CRD_DRP sky line masking.},
+  doi              = {10.1051/0004-6361:20030885},
+  url              = {https://doi.org/10.1051/0004-6361:20030885},
+}
+
+@Article{Chen2021,
+  author           = {Chen, Yuguang and Steidel, Charles C. and Erb, Dawn K. and Law, David R. and Trainor, Ryan F. and Reddy, Naveen A. and Shapley, Alice E. and Pahl, Anthony J. and Strom, Allison L. and Lamb, Noah R. and Li, Zhihui and Rudie, Gwen C.},
+  journal          = {MNRAS},
+  title            = {{The KBSS--KCWI survey: the connection between extended Ly $\alpha$ haloes and galaxy azimuthal angle at z $\sim$ 2--3}},
+  year             = {2021},
+  pages            = {19--43},
+  volume           = {508},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Explicitly requested by KcwiKit's CITATION.cff; also a KCWI reduction/noise comparison. Its empirical bin correction is not copied into our replay calibration. 
+I guess cite this when discusing KcwiKit in CRD_DRP talk.},
+  doi              = {10.1093/mnras/stab2383},
+  eprint           = {2104.10173},
+  url              = {https://doi.org/10.1093/mnras/stab2383},
+}
+
+@Article{Prochaska2020,
+  author           = {Prochaska, J. Xavier and Hennawi, Joseph F. and Westfall, Kyle B. and Cooke, Ryan J. and Wang, Feige and Hsyu, Tiffany and Davies, Frederick B. and Farina, Emanuele Paolo and Pelliccia, Debora},
+  journal          = {Journal of Open Source Software},
+  title            = {{PypeIt: The Python Spectroscopic Data Reduction Pipeline}},
+  year             = {2020},
+  pages            = {2308},
+  volume           = {5},
+  comment-maxpiper = {Upstream PypeIt/telluric context for KSkyWizard; this project uses KCWI_DRP for detector reduction.
+Cite when discussing KSkyWizard telluric handling in CRD_DRP section.},
+  doi              = {10.21105/joss.02308},
+  url              = {https://doi.org/10.21105/joss.02308},
+}
+
+@Misc{Prusinski2024,
+  author           = {Prusinski, Nikolaus Z. and Chen, Yuguang},
+  howpublished     = {Astrophysics Source Code Library, ascl:2404.003},
+  title            = {{KCWIKit: KCWI Post-Processing and Improvements}},
+  year             = {2024},
+  comment-maxpiper = {Actual stacking/post-processing software. Authors/ASCL record verified in official and local CITATION.cff; **record the release/commit used.**
+Cite when discussing KcwiKit CRD_DRP, version=0.3dev.},
+  url              = {https://ascl.net/2404.003},
+}
+
+@Misc{Neill2023,
+  author           = {Neill, Don and Matuszewski, Matt and Martin, Chris and Brodheim, Max and Rizzi, Luca},
+  howpublished     = {Astrophysics Source Code Library, ascl:2301.019},
+  title            = {{KCWI_DRP: Keck Cosmic Web Imager Data Reduction Pipeline}},
+  year             = {2023},
+  comment-maxpiper = {Upstream detector-reduction software record; keep installed release and patches in actual-run provenance.	
+Cite when discussing kcwidrp in CRD_DRP section (though fold this into KcwiKit citation, Prusinski2024).},
+  url              = {https://ascl.net/2301.019},
+}
+
+@Misc{KSkyWizard,
+  author           = {{KSkyWizard contributors}},
+  note             = {Software repository accessed 2026-10-24; publication year not asserted},
+  title            = {{KSkyWizard: sky subtraction and telluric correction for KCWI/KCRM}},
+  comment-maxpiper = {Upstream software link. No dedicated peer-reviewed KSkyWizard paper was established in this audit.	
+Cite when discussing KSkyWizard in CRD_DRP.},
+  url              = {https://github.com/zhuyunz/KSkyWizard},
+}
+
+% MaNGA data and CRD sample context
+
+@Article{Bundy2015,
+  author           = {Bundy, Kevin and Bershady, Matthew A. and Law, David R. and others},
+  journal          = {ApJ},
+  title            = {{Overview of the SDSS-IV MaNGA Survey: Mapping Nearby Galaxies at Apache Point Observatory}},
+  year             = {2015},
+  pages            = {7},
+  volume           = {798},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Survey provenance for MaNGA targets and ancillary maps. 
+Cite this when introducing MaNGA},
+  doi              = {10.1088/0004-637X/798/1/7},
+  eprint           = {1412.1482},
+  url              = {https://doi.org/10.1088/0004-637X/798/1/7},
+}
+
+@Article{Westfall2019,
+  author           = {Westfall, Kyle B. and Cappellari, Michele and Bershady, Matthew A. and others},
+  journal          = {AJ},
+  title            = {{The Data Analysis Pipeline for the SDSS-IV MaNGA IFU Galaxy Survey: Overview}},
+  year             = {2019},
+  pages            = {231},
+  volume           = {158},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Provenance/interpretation of supplied MaNGA kinematic maps; distinct from our custom CRD_DAP.
+Cite when discussing how we used MaNGA MAPS to seed the config file.},
+  doi              = {10.3847/1538-3881/ab44a2},
+  eprint           = {1901.00856},
+  url              = {https://doi.org/10.3847/1538-3881/ab44a2},
+}
+
+@Article{Gasymov2025,
+  author           = {Gasymov, Damir and Katkov, Ivan Yu. and Rubtsov, Evgenii V. and Saburova, Anna S. and Kniazev, Alexei Yu. and Gelfand, Joseph D. and Silchenko, Olga K. and Chilingarian, Igor V. and Moiseev, Alexei V. and Kasparova, Anastasia V. and Zasov, Anatoly},
+  journal          = {Astrophys. J. Suppl. Ser.},
+  title            = {{Stellar CoRGI in MaNGA: Stellar Counterrotating Galaxies Identified in the MaNGA Survey}},
+  year             = {2025},
+  pages            = {19},
+  volume           = {281},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {CRD sample/LOSVD and selective spectral-decomposition comparison; NBURSTS is not our fitting engine.	
+Cite this when discussing my two targets.},
+  doi              = {10.3847/1538-4365/ae0590},
+  eprint           = {2504.02925},
+  url              = {https://doi.org/10.3847/1538-4365/ae0590},
+}
+
+@Misc{Piper2026,
+  author           = {Piper, Maxwell and Crocker, Alison},
+  howpublished     = {arXiv preprint},
+  title            = {{A New Identification Method and Sample of Counter-Rotating Disk Galaxies in SDSS-IV MaNGA DR17}},
+  year             = {2026},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {My paper!
+Cite when discussing my two arget selections.},
+  eprint           = {2603.01925},
+  url              = {https://arxiv.org/abs/2603.01925},
+}
+
+% Historical alternatives — not current pipeline methods
+
+@Article{Cappellari2003,
+  author        = {Cappellari, Michele and Copin, Yannick},
+  journal       = {MNRAS},
+  title         = {{Adaptive spatial binning of integral-field spectroscopic data using Voronoi tessellations}},
+  year          = {2003},
+  note          = {Historical discussion or alternative; not a current pipeline method},
+  pages         = {345--354},
+  volume        = {342},
+  archiveprefix = {arXiv},
+  doi           = {10.1046/j.1365-8711.2003.06541.x},
+  eprint        = {astro-ph/0302262},
+  url           = {https://doi.org/10.1046/j.1365-8711.2003.06541.x},
+}
+
+@Article{Greco2016,
+  author        = {Greco, Johnny P. and Brandt, Timothy D.},
+  journal       = {ApJ},
+  title         = {{The Measurement, Treatment, and Impact of Spectral Covariance and Bayesian Priors in Integral-Field Spectroscopy of Exoplanets}},
+  year          = {2016},
+  note          = {Historical discussion or alternative; not a current pipeline method},
+  pages         = {134},
+  volume        = {833},
+  archiveprefix = {arXiv},
+  doi           = {10.3847/1538-4357/833/2/134},
+  eprint        = {1602.00691},
+  url           = {https://doi.org/10.3847/1538-4357/833/2/134},
+}
+
+@Article{Czekala2015,
+  author        = {Czekala, Ian and Andrews, Sean M. and Mandel, Kaisey S. and Hogg, David W. and Green, Gregory M.},
+  journal       = {ApJ},
+  title         = {{Constructing a Flexible Likelihood Function for Spectroscopic Inference}},
+  year          = {2015},
+  note          = {Historical discussion or alternative; not a current pipeline method},
+  pages         = {128},
+  volume        = {812},
+  archiveprefix = {arXiv},
+  doi           = {10.1088/0004-637X/812/2/128},
+  eprint        = {1412.5177},
+  url           = {https://doi.org/10.1088/0004-637X/812/2/128},
+}
+
+@Article{Liu2020,
+  author        = {Liu, Dou and Blanton, Michael R. and Law, David R.},
+  journal       = {AJ},
+  title         = {{Covariance-regularized Reconstruction of Data Cubes in Integral Field Spectroscopy and Application to MaNGA Data}},
+  year          = {2020},
+  note          = {Historical discussion or alternative; not a current pipeline method},
+  pages         = {22},
+  volume        = {159},
+  archiveprefix = {arXiv},
+  doi           = {10.3847/1538-3881/ab5aeb},
+  eprint        = {1906.06369},
+  url           = {https://doi.org/10.3847/1538-3881/ab5aeb},
+}
+
+@Article{Cappellari2002,
+  author        = {Cappellari, Michele},
+  journal       = {MNRAS},
+  title         = {{Efficient Multi-Gaussian Expansion of galaxies}},
+  year          = {2002},
+  note          = {Historical discussion or alternative; not a current pipeline method},
+  pages         = {400--410},
+  volume        = {333},
+  archiveprefix = {arXiv},
+  doi           = {10.1046/j.1365-8711.2002.05412.x},
+  eprint        = {astro-ph/0201430},
+  url           = {https://doi.org/10.1046/j.1365-8711.2002.05412.x},
+}
+
+@Article{Ogle2019,
+  author           = {Ogle, Patrick M. and Jarrett, Thomas and Lanz, Lauranne and Cluver, Michelle and Alatalo, Katherine and Appleton, Philip N. and Mazzarella, Joseph M.},
+  journal          = {ApJ},
+  title            = {{A Break in Spiral Galaxy Scaling Relations at the Upper Limit of Galaxy Mass}},
+  year             = {2019},
+  note             = {Historical discussion or alternative; not a current pipeline method},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {Extreme rotation-speed discussion only; not a universal physical bound and not the basis of our final 400 km/s ceiling.	
+Maybe cite this when discussing the script3 velocity bounds for the 17x17x9 pPXF fit.},
+  doi              = {10.3847/2041-8213/ab459e},
+  eprint           = {1909.09080},
+  url              = {https://doi.org/10.3847/2041-8213/ab459e},
+}
+
+@Misc{Corsini2014,
+  author           = {Corsini, Enrico Maria},
+  howpublished     = {arXiv preprint},
+  note             = {Historical discussion or alternative; not a current pipeline method},
+  title            = {{Counter-Rotation in Disk Galaxies}},
+  year             = {2014},
+  archiveprefix    = {arXiv},
+  comment-maxpiper = {General formation/observational review; cited arXiv version, not an optimizer prescription.	
+Cite this when discussing CRD formation scenarios.},
+  eprint           = {1403.1263},
+  url              = {https://arxiv.org/abs/1403.1263},
+}
+
+@Article{Bao2026a,
+  author           = {Bao, Min and Tang, Zhenyu and Chen, Yanmei and Shi, Yong and Gu, Qiusheng},
+  journal          = {ApJ},
+  title            = {Properties of Galaxies with Counter-rotating Stellar Disks in the MaNGA Survey},
+  year             = {2026},
+  issn             = {1538-4357},
+  month            = Mar,
+  number           = {2},
+  pages            = {240},
+  volume           = {1000},
+  comment-maxpiper = {Comparison sample and target literature checks. Its classifications do not add optimizer constraints; cited arXiv version. 
+Cite this when discussing my two targets.},
+  doi              = {10.3847/1538-4357/ae4ebb},
+  publisher        = {American Astronomical Society},
+}
+
+@Article{DiGiorgioZanger2024,
+  author           = {DiGiorgio Zanger, Brian and Westfall, Kyle B. and Bundy, Kevin and Drory, Niv and Bershady, Matthew A. and Campbell, Stephanie and Weijmans, Anne-Marie and Masters, Karen L. and Stark, David and Law, David},
+  journal          = {ApJ},
+  title            = {The Strength of Bisymmetric Modes in SDSS-IV/MaNGA Barred Galaxy Kinematics},
+  year             = {2024},
+  issn             = {1538-4357},
+  month            = Sept,
+  number           = {2},
+  pages            = {116},
+  volume           = {973},
+  comment-maxpiper = {Nirvana: section III equations 4--6 and following paragraph motivate intensity-weighted PSF convolution and the observed-brightness proxy. Cited arXiv version; its complete barred-disk analysis is not adopted.		
+Cite this when _.},
+  doi              = {10.3847/1538-4357/ad6606},
+  publisher        = {American Astronomical Society},
+}
+
+@Comment{jabref-meta: databaseType:bibtex;}
