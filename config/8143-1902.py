@@ -269,7 +269,7 @@ APPLY_PRELIMINARY_VARIANCE_RESCALING = False
 # 9. SCRIPT 2: MASTER BL POWERBINS
 # =============================================================================
 
-BL_TARGET_SN = 7.0
+BL_TARGET_SN = 20.0
 
 # Rest-frame continuum windows used to define the BL binning S/N proxy and to
 # report achieved S/N in the transferred red/RH3 spectra.  Script 2 converts
@@ -388,13 +388,13 @@ RH3_MIN_GOOD_LOG_PIXELS = 50
 # points. These are exact profile-likelihood coordinates: pPXF is NOT permitted
 # to wander by half a velocity cell. The exact extent/resolution must later pass
 # a grid-convergence test.
-RH3_VA_MIN_KMS = -400.0
-RH3_VA_MAX_KMS = 400.0
-RH3_VA_N = 17
+RH3_VA_MIN_KMS = -300.0
+RH3_VA_MAX_KMS = 300.0
+RH3_VA_N = 31
 
-RH3_VB_MIN_KMS = -400.0
-RH3_VB_MAX_KMS = 400.0
-RH3_VB_N = 17
+RH3_VB_MIN_KMS = -300.0
+RH3_VB_MAX_KMS = 300.0
+RH3_VB_N = 31
 
 RH3_FA_MIN = 0.10
 RH3_FA_MAX = 0.90

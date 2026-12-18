@@ -364,13 +364,13 @@ RH3_MIN_GOOD_LOG_PIXELS = 50
 # points. These are exact profile-likelihood coordinates: pPXF is NOT permitted
 # to wander by half a velocity cell. The exact extent/resolution must later pass
 # a grid-convergence test.
-RH3_VA_MIN_KMS = -400.0
-RH3_VA_MAX_KMS = 400.0
-RH3_VA_N = 17
+RH3_VA_MIN_KMS = -300.0
+RH3_VA_MAX_KMS = 300.0
+RH3_VA_N = 31
 
-RH3_VB_MIN_KMS = -400.0
-RH3_VB_MAX_KMS = 400.0
-RH3_VB_N = 17
+RH3_VB_MIN_KMS = -300.0
+RH3_VB_MAX_KMS = 300.0
+RH3_VB_N = 31
 
 RH3_FA_MIN = 0.10
 RH3_FA_MAX = 0.90
